@@ -1,0 +1,98 @@
+name: Deploy
+
+# Publishes a release for the server to pull. The server's firewall keeps SSH closed to the internet, so
+# GitHub never connects to it: this workflow moves the `production-ready` (or `staging-ready`) branch to the
+# chosen commit plus its built front end, and the server's cron job, deploy/autodeploy.sh, notices
+# within a minute and deploys it. Added by `nexus-ship kit`; run it with `nexus-ship deploy` or by hand.
+#
+# - Staging deploys only from staging, production only from main, and only commits whose CI passed.
+#   Pushing never deploys.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: write   # to move the release branch
+  actions: read     # to check CI passed on the commit
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: (inputs.environment == 'production' && github.ref == 'refs/heads/main') || (inputs.environment == 'staging' && github.ref == 'refs/heads/staging')
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      BRANCH: ${{ inputs.environment }}-ready
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check CI passed on this commit
+        if: ${{ 'deploy-staging.yml' != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-staging.yml --commit "$GITHUB_SHA" \
+            --json status,conclusion --jq '[.[] | select(.status == "completed")][0].conclusion // ""')
+          if [ "$result" != "success" ]; then
+            echo "::error::CI hasn't passed on ${GITHUB_SHA::7} (${result:-not finished yet}). Wait for it to go green, then run Deploy again."
+            exit 1
+          fi
+
+      - name: Check the PHP lock file is committed
+        run: |
+          if [ ! -f composer.lock ]; then
+            echo "::error::composer.lock is missing. Commit it so the server installs the tested package versions."
+            exit 1
+          fi
+
+      # The front-end build can call PHP: Laravel's Wayfinder plugin runs `php artisan wayfinder:generate` while
+      # Vite builds, which needs vendor/ and a .env. Neither goes into the release (only public/build does).
+      - uses: shivammathur/setup-php@v2
+        if: ${{ '1' == '1' }}
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Install PHP packages for the build
+        if: ${{ '1' == '1' }}
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          if [ -f artisan ]; then
+            [ -f .env ] || cp .env.example .env
+            php artisan key:generate --force --no-interaction
+          fi
+
+      - uses: actions/setup-node@v7
+        if: ${{ '1' == '1' }}
+        with:
+          node-version: 22
+
+      - name: Build front end
+        if: ${{ '1' == '1' }}
+        run: npm ci --no-audit --no-fund && npm run build
+
+      # The server has no Node, so the release carries public/build: one commit on top of the main commit,
+      # force-pushed, so the branch always holds exactly what's being deployed.
+      - name: Publish ${{ env.BRANCH }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d public/build ]; then git add -f public/build; fi
+          git commit -q --allow-empty -m "Release ${GITHUB_SHA::7} with built front end [skip ci]"
+          git push -q -f origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "### Published to \`$BRANCH\`"
+            echo "Main commit \`${GITHUB_SHA::7}\` with its built front end. The server checks every minute and deploys it,"
+            echo "then checks the site answers; it rolls back by itself if it doesn't."
+            echo "Server log: \`~/logs/autodeploy-$BRANCH.log\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+

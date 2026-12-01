@@ -1,0 +1,30 @@
+{
+    "slug": "apqcleaner",
+    "client": "apq-cleaner",
+    "name": "Apqcleaner",
+    "repo": "spindesignau/apqcleaner",
+    "stack": "laravel",
+    "environments": {
+        "production": null,
+        "staging": null
+    },
+    "adoptedFrom": "github:spindesignau/apqcleaner",
+    "deploy": {
+        "production": {
+            "workflow": "deploy.yml",
+            "ref": "main",
+            "inputs": {
+                "environment": "production"
+            },
+            "health": "https://apqcleaner.example.com/up"
+        },
+        "staging": {
+            "workflow": "deploy.yml",
+            "ref": "staging",
+            "inputs": {
+                "environment": "staging"
+            },
+            "health": "https://apqcleaner-staging.example.com/up"
+        }
+    }
+}
