@@ -7,6 +7,7 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 ## Recently completed
 - 2026-12-02 — Brought into NexusOps: project notes added. The site's own code was not changed.
+- 2026-12-02 — NexusOps compatibility check: .gitignore already covered vendor, node_modules, .env*, build output, logs and uploads (added `.claude/settings.local.json`); .env.example gained the missing `APQ_BACKUP_KEEP_DAYS`, `APQ_BACKUP_METHOD`, `MOBILEMESSAGE_BASE_URL`; the existing tests workflow (sqlite + MariaDB matrix, pint, lang check, artisan test) suits the app. No IMPORT-TODO.md needed (nothing failed to copy).
 
 ## In progress
 - Nothing recorded yet.
@@ -16,3 +17,9 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 ## Next up
 - Check ARCHITECTURE.md: NexusOps wrote it from the files it found, so it may be incomplete.
+- Needs a person/server for full NexusOps compatibility:
+  - Deploy setup: `.nexus.json` still has placeholder health URLs (apqcleaner.example.com) and no environments; set real staging/production addresses and create `staging` and `main` branches.
+  - Repo secrets/variables for deploy.yml (SSH host/user/path) or, for the live host, the pull deploy (publish-release.yml + cron on the server).
+  - Cron on each server: `php artisan schedule:run` every minute, plus a queue worker (QUEUE_CONNECTION=database).
+  - DNS for staging and production hostnames.
+  - Server `.env` values (never in Git): APP_KEY, DB_*, XERO_*, MOBILEMESSAGE_*, APQ_ADMIN_*, MAIL_*.
