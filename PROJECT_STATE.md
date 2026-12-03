@@ -26,6 +26,5 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
   - Confirm `deploy-production.yml` (SSH push) is unused for the live host; it can't reach it.
   - Finish LAUNCH.md §6 and §8 if not done: Xero redirect URI and webhook, Mobile Message webhooks, go-live checks.
   - The production GitHub deploy token expires (1 year); renew it and update the server's `.env`.
-  - `.nexus.json` `environments` is still `null` for both; fill in if NexusOps needs them.
   - GitHub's default branch is `claude/brave-fermat-5h2y4z`, not `main`. `publish-release.yml` is on it, so it can be dispatched; `deploy.yml` isn't, so use `deploy-staging.yml` for staging.
   - Staging account `spinwebsites` hit its disk quota once (21 GB used, many projects); watch it.

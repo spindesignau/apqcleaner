@@ -5,8 +5,8 @@
     "repo": "spindesignau/apqcleaner",
     "stack": "laravel",
     "environments": {
-        "production": null,
-        "staging": null
+        "production": "https://apqcleaner.com.au",
+        "staging": "https://apqcleaner.spinstaging.com"
     },
     "adoptedFrom": "github:spindesignau/apqcleaner",
     "deploy": {
