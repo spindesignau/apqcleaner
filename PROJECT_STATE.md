@@ -11,6 +11,8 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-03 — Staging deployed at eab8247 via `deploy-staging.yml` (earlier run failed with "Disk quota exceeded" on the staging cPanel account `spinwebsites`; re-run passed, /up and /login 200). `.nexus.json` staging deploy now points at `deploy-staging.yml` (the kit's `deploy.yml` isn't on GitHub's default branch, so dispatch 404'd).
 
+- 2026-12-03 — Production is live at https://apqcleaner.com.au on cPanel account `apqclean` (Synergy Wholesale, pull deploy, see `docs/LAUNCH.md`), and that account is now connected to NexusOps. `.nexus.json` production deploy now uses `publish-release.yml` (ref `main`) with health `https://apqcleaner.com.au/up`; staging health is `https://apqcleaner.spinstaging.com/up`. `ARCHITECTURE.md` environments table and deploy notes updated. Releasing to live = run `publish-release` (or push a `v*` tag); the server installs it within 5 minutes.
+
 ## In progress
 - Nothing recorded yet.
 
@@ -20,10 +22,10 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 ## Next up
 - Check ARCHITECTURE.md: NexusOps wrote it from the files it found, so it may be incomplete.
 - Needs a person/server for full NexusOps compatibility:
-  - Deploy setup: `.nexus.json` still has placeholder health URLs (apqcleaner.example.com) and no environments; set real staging/production addresses and create `staging` and `main` branches.
-  - Repo secrets/variables for deploy.yml (SSH host/user/path) or, for the live host, the pull deploy (publish-release.yml + cron on the server).
-  - Cron on each server: `php artisan schedule:run` every minute, plus a queue worker (QUEUE_CONNECTION=database).
-  - DNS for staging and production hostnames.
-  - Server `.env` values (never in Git): APP_KEY, DB_*, XERO_*, MOBILEMESSAGE_*, APQ_ADMIN_*, MAIL_*.
-  - GitHub's default branch is `claude/brave-fermat-5h2y4z`, not `main`; `deploy.yml` only exists on main/staging/dev, so the kit's deploy workflow can't be dispatched. Decide: change the default branch to `main`, or keep using `deploy-staging.yml` / `publish-release.yml`. `.nexus.json` production still names `deploy.yml` (untouched).
+  - Confirm the live cron jobs and queue worker (`php artisan schedule:run` every minute, QUEUE_CONNECTION=database): Admin → Settings → System status should show Scheduled tasks, Background jobs and Latest release green.
+  - Confirm `deploy-production.yml` (SSH push) is unused for the live host; it can't reach it.
+  - Finish LAUNCH.md §6 and §8 if not done: Xero redirect URI and webhook, Mobile Message webhooks, go-live checks.
+  - The production GitHub deploy token expires (1 year); renew it and update the server's `.env`.
+  - `.nexus.json` `environments` is still `null` for both; fill in if NexusOps needs them.
+  - GitHub's default branch is `claude/brave-fermat-5h2y4z`, not `main`. `publish-release.yml` is on it, so it can be dispatched; `deploy.yml` isn't, so use `deploy-staging.yml` for staging.
   - Staging account `spinwebsites` hit its disk quota once (21 GB used, many projects); watch it.

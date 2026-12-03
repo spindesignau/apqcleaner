@@ -11,20 +11,14 @@
     "adoptedFrom": "github:spindesignau/apqcleaner",
     "deploy": {
         "production": {
-            "workflow": "deploy.yml",
+            "workflow": "publish-release.yml",
             "ref": "main",
-            "inputs": {
-                "environment": "production"
-            },
-            "health": "https://apqcleaner.example.com/up"
+            "health": "https://apqcleaner.com.au/up"
         },
         "staging": {
-            "workflow": "deploy.yml",
+            "workflow": "deploy-staging.yml",
             "ref": "staging",
-            "inputs": {
-                "environment": "staging"
-            },
-            "health": "https://apqcleaner-staging.example.com/up"
+            "health": "https://apqcleaner.spinstaging.com/up"
         }
     }
 }
