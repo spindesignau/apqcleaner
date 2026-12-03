@@ -45,3 +45,4 @@
 ## Decisions
 - 2026-12-02 — Brought into NexusOps (from github.com/spindesignau/apqcleaner).
 - 2026-12-03 — Production is live at https://apqcleaner.com.au and deploys by pull (`publish-release.yml` + server cron), not by SSH push. `.nexus.json` production deploy names `publish-release.yml` with health `https://apqcleaner.com.au/up`.
+- 2026-12-04 — Public page uses a champagne-gold highlight (`--color-gold*` tokens in `resources/css/app.css`) as the complement to navy and sage. Use it for emphasis only (buttons, heading highlights, ticker, number badges); gold text on light backgrounds must use `gold-700`. Motion on the page must respect `prefers-reduced-motion`.

@@ -16,6 +16,13 @@ return [
         'contact' => 'Contact Us',
     ],
 
+    'stats' => [
+        'since' => 'Established',
+        'steps' => 'Steps behind our team',
+        'pillars' => 'Pillars of our approach',
+        'steps_text' => 'Selecting, training, supporting',
+    ],
+
     'about' => [
         'title' => 'About Us',
         'p1' => 'I’m Adriana, founder of APQ Cleaning Service, a business established in May 2022 with a genuine commitment to service and excellence.',

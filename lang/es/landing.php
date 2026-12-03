@@ -16,6 +16,13 @@ return [
         'contact' => 'Contáctenos',
     ],
 
+    'stats' => [
+        'since' => 'Desde',
+        'steps' => 'Pasos detrás de nuestro equipo',
+        'pillars' => 'Pilares de nuestro enfoque',
+        'steps_text' => 'Selección, formación, apoyo',
+    ],
+
     'about' => [
         'title' => 'Quiénes somos',
         'p1' => 'Soy Adriana, fundadora de APQ Cleaning Service, un negocio establecido en mayo de 2022 con un compromiso genuino con el servicio y la excelencia.',

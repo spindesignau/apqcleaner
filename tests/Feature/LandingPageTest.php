@@ -13,15 +13,20 @@ class LandingPageTest extends TestCase
 
     public function test_visitors_see_the_public_page_not_the_login_screen(): void
     {
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('About Us')
-            ->assertSee('Excellence begins with people')
-            ->assertSee('Sophistication in every detail')
-            ->assertSee('A house is so much more than a space')
-            ->assertSee('Our calling is to serve')
-            ->assertSee('Contact Us')
-            ->assertSee(route('login'), false);
+        $response = $this->get('/')->assertOk()->assertSee(route('login'), false);
+
+        // Headings carry a gold highlight span, so compare the page text without tags.
+        $text = preg_replace('/\s+/', ' ', strip_tags($response->getContent()));
+        foreach ([
+            'About Us',
+            'Excellence begins with people',
+            'Sophistication in every detail',
+            'A house is so much more than a space',
+            'Our calling is to serve',
+            'Contact Us',
+        ] as $heading) {
+            $this->assertStringContainsString($heading, $text);
+        }
     }
 
     public function test_every_menu_item_points_at_a_section_on_the_page(): void

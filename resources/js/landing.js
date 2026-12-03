@@ -1,7 +1,23 @@
-// Public home page: fade sections in as they scroll into view, highlight the current menu item, shadow the sticky header.
+// Public home page: scroll reveals, current-menu highlight, scroll progress, counters, parallax, photo tilt, button ripple.
 export default function landing() {
     const root = document.querySelector('[data-landing]');
     if (!root) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Counters: count up to the number once, when it scrolls into view.
+    const count = (el) => {
+        const end = parseInt(el.dataset.landingCount, 10);
+        if (reduce || Number.isNaN(end)) { el.textContent = el.dataset.landingCount; return; }
+        const start = end > 1900 ? end - 60 : 0;
+        const t0 = performance.now();
+        const step = (now) => {
+            const k = Math.min(1, (now - t0) / 1400);
+            el.textContent = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
 
     // Scroll reveals.
     const items = root.querySelectorAll('[data-reveal]');
@@ -10,30 +26,48 @@ export default function landing() {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
                 entry.target.classList.add('is-visible');
+                entry.target.querySelectorAll('[data-landing-count]').forEach(count);
+                if (entry.target.matches('[data-landing-count]')) count(entry.target);
                 io.unobserve(entry.target);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
         items.forEach((el) => io.observe(el));
     } else {
         items.forEach((el) => el.classList.add('is-visible'));
+        root.querySelectorAll('[data-landing-count]').forEach(count);
     }
 
-    // Menu highlight: the section nearest the top, just under the header, is the current one.
+    // Menu highlight, header shadow, scroll progress bar and parallax.
     const links = root.querySelectorAll('[data-spy]');
     const sections = [...new Set([...links].map((a) => a.dataset.spy))]
         .map((id) => document.getElementById(id)).filter(Boolean);
     const header = root.querySelector('[data-landing-header]');
+    const bar = root.querySelector('[data-landing-progress]');
+    const layers = [...root.querySelectorAll('[data-parallax]')];
     const update = () => {
-        header?.classList.toggle('is-scrolled', window.scrollY > 8);
-        const line = window.scrollY + 120;
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        header?.classList.toggle('is-scrolled', y > 8);
+        bar?.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+
+        const line = y + 120;
         let current = sections[0]?.id;
         sections.forEach((s) => { if (s.offsetTop <= line) current = s.id; });
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.at(-1)?.id;
+        if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) current = sections.at(-1)?.id;
         links.forEach((a) => {
             const on = a.dataset.spy === current;
             a.classList.toggle('is-active', on);
             on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
         });
+
+        if (!reduce) {
+            layers.forEach((el) => {
+                const r = el.parentElement.getBoundingClientRect();
+                if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+                const speed = parseFloat(el.dataset.parallax) || 0.1;
+                el.style.setProperty('--py', `${((r.top + r.height / 2 - window.innerHeight / 2) * -speed).toFixed(1)}px`);
+            });
+        }
     };
     let ticking = false;
     window.addEventListener('scroll', () => {
@@ -43,4 +77,31 @@ export default function landing() {
     }, { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // Photo tilt that follows the pointer (mouse only).
+    if (!reduce && window.matchMedia('(hover: hover)').matches) {
+        root.querySelectorAll('[data-tilt]').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width) - 0.5) * 8}deg`);
+                el.style.setProperty('--rx', `${(0.5 - ((e.clientY - r.top) / r.height)) * 6}deg`);
+            });
+            el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+        });
+    }
+
+    // Ripple on gold buttons.
+    if (!reduce) {
+        root.querySelectorAll('.btn-gold').forEach((btn) => {
+            btn.addEventListener('pointerdown', (e) => {
+                const r = btn.getBoundingClientRect();
+                const size = Math.max(r.width, r.height);
+                const dot = document.createElement('span');
+                dot.className = 'ripple-dot';
+                dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+                btn.appendChild(dot);
+                dot.addEventListener('animationend', () => dot.remove());
+            });
+        });
+    }
 }
