@@ -1,0 +1,63 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use App\Services\Settings;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class LandingPageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_visitors_see_the_public_page_not_the_login_screen(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('About Us')
+            ->assertSee('Excellence begins with people')
+            ->assertSee('Sophistication in every detail')
+            ->assertSee('A house is so much more than a space')
+            ->assertSee('Our calling is to serve')
+            ->assertSee('Contact Us')
+            ->assertSee(route('login'), false);
+    }
+
+    public function test_every_menu_item_points_at_a_section_on_the_page(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        foreach (['about', 'team', 'approach', 'philosophy', 'commitment', 'contact'] as $id) {
+            $this->assertStringContainsString('href="#'.$id.'"', $html);
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
+    }
+
+    public function test_the_page_has_no_small_uppercase_labels_above_headings(): void
+    {
+        $this->get('/')->assertDontSee('OUR STORY')->assertDontSee('/ 01');
+    }
+
+    public function test_the_page_can_be_shown_in_spanish(): void
+    {
+        $this->withSession(['locale' => 'es'])->get('/')
+            ->assertOk()
+            ->assertSee('Contáctenos')
+            ->assertSee('lang="es"', false);
+    }
+
+    public function test_the_business_phone_shows_in_contact_only_when_set(): void
+    {
+        $this->get('/')->assertDontSee('tel:', false);
+
+        app(Settings::class)->set('business.phone', '0400 000 000');
+        $this->get('/')->assertSee('tel:0400000000', false);
+    }
+
+    public function test_signed_in_users_are_still_sent_to_their_own_page(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/')->assertRedirect(route('jobs.today'));
+        $this->actingAs(User::factory()->admin()->create())->get('/')->assertRedirect(route('admin.dashboard'));
+    }
+}

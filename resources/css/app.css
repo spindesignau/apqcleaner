@@ -204,6 +204,28 @@ button[aria-busy="true"]::after {
     button[aria-busy="true"]::after { animation: none; border-color: currentColor; }
 }
 
+/* ============================================================================
+   Public home page (resources/views/landing.blade.php) — scroll reveals, menu highlight, soft floating glow.
+   Content is only hidden once the page's script has run (html.js), so nothing is lost without JavaScript.
+   ============================================================================ */
+html { scroll-behavior: smooth; }
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 700ms var(--ease-out-soft), transform 700ms var(--ease-out-soft); transition-delay: calc(var(--d, 0) * 1ms); will-change: opacity, transform; }
+.js [data-reveal="zoom"] { transform: scale(0.94); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.landing-link { position: relative; }
+.landing-link::after { content: ""; position: absolute; left: 0.875rem; right: 0.875rem; bottom: 0.25rem; height: 2px; border-radius: 2px; background: var(--color-sage); transform: scaleX(0); transform-origin: left; transition: transform var(--duration-slow) var(--ease-out-soft); }
+.landing-link:hover::after, .landing-link.is-active::after { transform: scaleX(1); }
+.landing-link.is-active { color: #fff; }
+.landing-orb { animation: apq-float 14s ease-in-out infinite alternate; }
+.landing-photo { animation: apq-float-soft 9s ease-in-out infinite alternate; }
+[data-landing-header].is-scrolled { box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+@keyframes apq-float { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(24px, 32px, 0); } }
+@keyframes apq-float-soft { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; }
+    .landing-orb, .landing-photo { animation: none; }
+}
+
 /* Reports print cleanly: no sidebar or controls, full width. */
 @media print {
     [data-print-hide], .print\:hidden { display: none !important; }

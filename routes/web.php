@@ -37,6 +37,9 @@ Route::post('/webhooks/xero', XeroWebhookController::class)->name('webhooks.xero
 Route::post('/webhooks/mobile-message/{token}/status', [MobileMessageWebhookController::class, 'status'])->name('webhooks.sms.status');
 Route::post('/webhooks/mobile-message/{token}/inbound', [MobileMessageWebhookController::class, 'inbound'])->name('webhooks.sms.inbound');
 
+// ---- Public home page (signed-in users are redirected to their own start page) ----
+Route::get('/', HomeController::class)->name('home');
+
 // ---- Guests ----
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -55,8 +58,6 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/avatars/{user}', [ProfileController::class, 'avatar'])->middleware('signed')->name('avatar');
 
     Route::middleware('force.password')->group(function () {
-        Route::get('/', HomeController::class)->name('home');
-
         // Staff portal (admins can use it too — owner-operators clean as well).
         Route::get('/jobs/today', TodayController::class)->name('jobs.today');
         Route::get('/jobs/week/{week?}', WeekController::class)->where('week', '\d{4}-W\d{2}')->name('jobs.week');

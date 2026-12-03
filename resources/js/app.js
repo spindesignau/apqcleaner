@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import jobTimer from './job-timer';
+import landing from './landing';
 import { confirmDialog, confirmForms, connection, countUp, haptics, progressBar } from './motion';
 
 // Confirm dialogs must run first so a cancelled form never shows a spinner or loading bar.
@@ -46,5 +47,5 @@ Alpine.data('connection', connection);
 window.Alpine = Alpine;
 Alpine.start();
 
-const ready = () => { progressBar(); countUp(); };
+const ready = () => { progressBar(); countUp(); landing(); };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', ready, { once: true }) : ready();

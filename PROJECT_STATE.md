@@ -13,6 +13,8 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-03 — Production is live at https://apqcleaner.com.au on cPanel account `apqclean` (Synergy Wholesale, pull deploy, see `docs/LAUNCH.md`), and that account is now connected to NexusOps. `.nexus.json` production deploy now uses `publish-release.yml` (ref `main`) with health `https://apqcleaner.com.au/up`; staging health is `https://apqcleaner.spinstaging.com/up`. `ARCHITECTURE.md` environments table and deploy notes updated. Releasing to live = run `publish-release` (or push a `v*` tag); the server installs it within 5 minutes.
 
+- 2026-12-03 — Public home page: `/` now shows [resources/views/landing.blade.php](resources/views/landing.blade.php) to visitors who are not signed in (signed-in users are still redirected to their start page; login stays at `/login`). Sections from `APQ_About_Us_English.pdf`: About Us, Our Team, Our Approach, Our Philosophy, Our Commitment, then Contact Us at the bottom. Logo top left, menu across the top with scroll highlighting, scroll-in animations (`resources/js/landing.js`, `resources/css/app.css`), inline icons (`components/icon.blade.php`), photos in `public/images/about/`. Text is in `lang/{en,es}/landing.php` (Spanish is a draft translation, needs review). Contact shows `MAIL_FROM_ADDRESS` and, if set, the business phone (Admin → SMS). PWA `start_url` is now `/login`. Tests: `tests/Feature/LandingPageTest.php`.
+
 ## In progress
 - Nothing recorded yet.
 

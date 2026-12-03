@@ -2,7 +2,7 @@
   "name": "APQ Cleaning Service",
   "short_name": "APQ",
   "description": "Jobs, timesheets and schedules for APQ Cleaning Service staff.",
-  "start_url": "/",
+  "start_url": "/login",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
