@@ -15,6 +15,8 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-03 — Public home page: `/` now shows [resources/views/landing.blade.php](resources/views/landing.blade.php) to visitors who are not signed in (signed-in users are still redirected to their start page; login stays at `/login`). Sections from `APQ_About_Us_English.pdf`: About Us, Our Team, Our Approach, Our Philosophy, Our Commitment, then Contact Us at the bottom. Logo top left, menu across the top with scroll highlighting, scroll-in animations (`resources/js/landing.js`, `resources/css/app.css`), inline icons (`components/icon.blade.php`), photos in `public/images/about/`. Text is in `lang/{en,es}/landing.php` (Spanish is a draft translation, needs review). Contact shows `MAIL_FROM_ADDRESS` and, if set, the business phone (Admin → SMS). PWA `start_url` is now `/login`. Tests: `tests/Feature/LandingPageTest.php`.
 
+- 2026-12-04 — Staff import: new `php artisan apq:import:staff-list <file.json> [--commit]` ([app/Console/Commands/ImportStaffList.php](app/Console/Commands/ImportStaffList.php)) adds or updates staff by email (mobile, ABN, notes, weekday/Saturday/Sunday rates; ABN means contractor, otherwise casual; temporary passwords printed once, `must_change_password` set). The six team members' details are in `storage/app/private/staff-list.json` (gitignored, not in Git) and have **not** been loaded into any database yet. The system has no public-holiday rate, so $55 public-holiday pay is recorded in each person's notes only. Alba's Saturday/Sunday rates are blank (TBC), so weekends use her $40 weekday rate. Tests: `tests/Feature/ImportStaffListTest.php`.
+
 ## In progress
 - Nothing recorded yet.
 
