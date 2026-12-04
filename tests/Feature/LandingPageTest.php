@@ -24,6 +24,12 @@ class LandingPageTest extends TestCase
             'A house is so much more than a space',
             'Our calling is to serve',
             'Contact Us',
+            'Our Services',
+            'Residential Cleaning',
+            'Commercial Cleaning',
+            'Specialised Cleaning',
+            'Bespoke Cleaning Services',
+            'Our Commitment to Quality',
         ] as $heading) {
             $this->assertStringContainsString($heading, $text);
         }
@@ -33,7 +39,7 @@ class LandingPageTest extends TestCase
     {
         $html = $this->get('/')->getContent();
 
-        foreach (['about', 'team', 'approach', 'philosophy', 'commitment', 'contact'] as $id) {
+        foreach (['about', 'team', 'approach', 'services', 'philosophy', 'commitment', 'contact'] as $id) {
             $this->assertStringContainsString('href="#'.$id.'"', $html);
             $this->assertStringContainsString('id="'.$id.'"', $html);
         }
@@ -42,6 +48,23 @@ class LandingPageTest extends TestCase
     public function test_the_page_has_no_small_uppercase_labels_above_headings(): void
     {
         $this->get('/')->assertDontSee('OUR STORY')->assertDontSee('/ 01');
+    }
+
+    public function test_every_service_is_listed_and_photos_are_on_disk(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        foreach (['Regular Cleaning', 'Deep Cleaning', 'Airbnb Cleaning', 'Office Cleaning', 'Business Cleaning', 'Professional Spaces',
+            'End of Lease Cleaning', 'Post-Construction Cleaning', 'Window Cleaning', 'Oven Cleaning', 'BBQ Cleaning', 'Steam Cleaning',
+            'Appliance Cleaning', 'Outdoor Cleaning', 'Bespoke Cleaning Services'] as $service) {
+            $this->assertStringContainsString($service, $html);
+        }
+
+        preg_match_all('#images/services/([a-z0-9-]+\.jpg)#', $html, $m);
+        $this->assertNotEmpty($m[1]);
+        foreach (array_unique($m[1]) as $file) {
+            $this->assertFileExists(public_path('images/services/'.$file));
+        }
     }
 
     public function test_the_page_can_be_shown_in_spanish(): void

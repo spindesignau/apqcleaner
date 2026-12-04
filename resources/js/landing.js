@@ -90,6 +90,17 @@ export default function landing() {
         });
     }
 
+    // Glow that follows the pointer over cards and tiles (mouse only).
+    if (!reduce && window.matchMedia('(hover: hover)').matches) {
+        root.querySelectorAll('[data-spot]').forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        });
+    }
+
     // Ripple on gold buttons.
     if (!reduce) {
         root.querySelectorAll('.btn-gold').forEach((btn) => {

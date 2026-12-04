@@ -211,7 +211,7 @@ button[aria-busy="true"]::after {
 /* ============================================================================
    Public home page (resources/views/landing.blade.php).
    Navy + sage brand with a champagne-gold highlight. Scroll reveals (bouncy, staggered), highlighter-wipe headings,
-   counters, ticker, parallax, tilt, rippling buttons. Content is only hidden once the page's script has run (html.js),
+   counters, glow tiles, parallax, tilt, rippling buttons. Content is only hidden once the page's script has run (html.js),
    so nothing is lost without JavaScript. Everything moving is switched off for prefers-reduced-motion.
    ============================================================================ */
 html { scroll-behavior: smooth; }
@@ -264,11 +264,6 @@ html { scroll-behavior: smooth; }
 .landing-stat { transition: transform 450ms var(--ease-bounce), box-shadow 450ms ease, border-color 450ms ease; }
 .landing-stat:hover { transform: translateY(-6px); border-color: var(--color-gold); box-shadow: 0 26px 50px -26px rgb(22 29 46 / 0.5); }
 
-/* Ticker */
-.landing-ticker-track { display: flex; width: max-content; animation: apq-tick 38s linear infinite; }
-.landing-ticker:hover .landing-ticker-track { animation-play-state: paused; }
-@keyframes apq-tick { to { transform: translateX(-50%); } }
-
 /* Cards: gold bar grows in, icon wobbles, watermark icon turns. */
 .landing-card { position: relative; isolation: isolate; overflow: hidden; transition: transform 450ms var(--ease-bounce), box-shadow 350ms ease, border-color 350ms ease; }
 .landing-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; z-index: 2; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-400)); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out-soft); }
@@ -297,13 +292,45 @@ html { scroll-behavior: smooth; }
 .landing-steps li { counter-increment: step; }
 .landing-steps .num::before { content: counter(step); }
 
+
+/* Cursor-following glow (set by landing.js via --mx / --my) */
+[data-spot] { --mx: 50%; --my: 50%; }
+[data-spot]::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 400ms ease; background: radial-gradient(320px circle at var(--mx) var(--my), rgb(227 181 101 / 0.22), transparent 70%); border-radius: inherit; }
+[data-spot]:hover::after { opacity: 1; }
+.bento { transition: transform 450ms var(--ease-bounce), border-color 350ms ease, background-color 350ms ease; }
+.bento:hover { transform: translateY(-6px); border-color: rgb(227 181 101 / 0.6); background-color: rgb(255 255 255 / 0.08); }
+.svc-card { position: relative; display: block; border-radius: 1.5rem; transition: transform 450ms var(--ease-bounce); }
+.svc-card:hover { transform: translateY(-6px); }
+.svc-card .landing-img { transition: box-shadow 400ms ease, border-color 400ms ease; }
+.svc-card:hover .landing-img { box-shadow: 0 28px 50px -26px rgb(22 29 46 / 0.55); border-color: var(--color-gold); }
+.svc-card:hover img { transform: scale(1.08); }
+.svc-card img { transition: transform 1100ms var(--ease-out-soft); }
+
+/* Hero headline: words rise in one after another on load */
+.js .word { display: inline-block; opacity: 0; transform: translateY(0.55em); animation: apq-word 800ms var(--ease-bounce) forwards; animation-delay: calc(var(--i, 0) * 130ms + 150ms); }
+@keyframes apq-word { to { opacity: 1; transform: none; } }
+
+/* Photo wipe-in */
+.js [data-reveal="wipe"] { transform: none; opacity: 1; clip-path: inset(0 100% 0 0 round 1.5rem); transition: clip-path 1000ms var(--ease-out-soft); transition-delay: calc(var(--d, 0) * 1ms); }
+.js [data-reveal="wipe"].is-visible { clip-path: inset(-20px -20px -20px -20px round 1.5rem); }
+
+/* Gentle twinkling sparks in the hero */
+.landing-spark { position: absolute; width: 6px; height: 6px; border-radius: 9999px; background: var(--color-gold); box-shadow: 0 0 12px 3px rgb(227 181 101 / 0.6); opacity: 0; animation: apq-twinkle 5s ease-in-out infinite; animation-delay: var(--t, 0s); }
+@keyframes apq-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) translateY(0); } 50% { opacity: 0.9; transform: scale(1) translateY(-14px); } }
+
+/* Soft sheen sweeps across primary buttons now and then */
+.btn-gold::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%); transform: translateX(-120%); animation: apq-sheen 6s ease-in-out 2s infinite; pointer-events: none; }
+@keyframes apq-sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
 @keyframes apq-float { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(24px, 32px, 0); } }
 @keyframes apq-float-soft { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 @keyframes apq-kb { from { transform: scale(1.12); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
     .js [data-reveal] { opacity: 1; transform: none; }
     .hl { background-size: 100% 0.34em; } .hl-light { background-size: 100% 0.5em; }
-    .landing-orb, .landing-photo, .landing-ring, .landing-kb, .landing-chip, .landing-ticker-track { animation: none; }
+    .landing-orb, .landing-photo, .landing-ring, .landing-kb, .landing-chip, .landing-spark, .btn-gold::before { animation: none; }
+    .js .word { opacity: 1; transform: none; animation: none; }
+    .js [data-reveal="wipe"] { clip-path: none; }
     [data-parallax], .landing-tilt { transform: none !important; }
 }
 
