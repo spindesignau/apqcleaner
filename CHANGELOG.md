@@ -2,6 +2,11 @@
 
 Changes are listed newest first. This page is visible to administrators only.
 
+## [0.8.2] – 7 December 2026
+
+### Fixes
+- **Fixed a set-up fault that stopped pages from loading on fresh installs.** Three empty storage folders (page cache, sessions, compiled views) were missing, so pages could fail to display until the folders were created by hand.
+
 ## [0.8.1] – 23 November 2026
 
 ### Moving to apqcleaner.com.au

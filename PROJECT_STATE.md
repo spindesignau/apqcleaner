@@ -23,6 +23,8 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-04 — Public page v3: the scrolling ticker is gone, replaced by a dark panel of eight value tiles (Sophistication, Discretion, Personalised attention, Professional standards, Belongings, Privacy, Routines, Small details) with a cursor-following gold glow and lift on hover. The page is now full width (no centred max-width; wider side padding on large screens). New gentle motion: hero headline words rise in one by one, twinkling gold sparks in the hero, a sheen across gold buttons, photos wipe in on scroll, glow follows the pointer over cards, and service cards lift on hover. All of it is off for reduced-motion. Not viewed in a browser (no local `.env`); tests and build pass.
 
+- 2026-12-07 — Fixed staging promote CI failure (55 tests failed on sqlite): commit 59c29c7 had deleted `storage/framework/{cache/data,sessions,views}/.gitignore`, so those folders don't exist on a fresh checkout and Blade couldn't compile views. Restored the three files. Not run locally (this machine has no PHP sqlite driver).
+
 ## In progress
 - Nothing recorded yet.
 
