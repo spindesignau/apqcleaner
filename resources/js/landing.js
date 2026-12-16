@@ -1,4 +1,4 @@
-// Public home page: scroll reveals, current-menu highlight, scroll progress, counters, parallax, photo tilt, button ripple.
+// Public home page: interactive hero (pointer spotlight, drifting layers, rotating service name), scroll reveals, current-menu highlight, scroll progress, counters, parallax, photo tilt, button ripple.
 export default function landing() {
     const root = document.querySelector('[data-landing]');
     if (!root) return;
@@ -18,6 +18,40 @@ export default function landing() {
         };
         requestAnimationFrame(step);
     };
+
+
+    // Interactive hero: spotlight and layers follow the pointer (mouse only); the service name rotates.
+    const hero = root.querySelector('[data-hero]');
+    if (hero && !reduce && window.matchMedia('(hover: hover)').matches) {
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            hero.style.setProperty('--hx', `${(x * 100).toFixed(1)}%`);
+            hero.style.setProperty('--hy', `${(y * 100).toFixed(1)}%`);
+            hero.style.setProperty('--dx', (x - 0.5).toFixed(3));
+            hero.style.setProperty('--dy', (y - 0.5).toFixed(3));
+        });
+        hero.addEventListener('pointerleave', () => { hero.style.setProperty('--dx', 0); hero.style.setProperty('--dy', 0); });
+    }
+    const rot = root.querySelector('[data-rotate]');
+    if (rot && !reduce) {
+        let words = [];
+        try { words = JSON.parse(rot.dataset.words || '[]'); } catch (e) { words = []; }
+        let n = 0;
+        if (words.length > 1) {
+            setInterval(() => {
+                rot.classList.add('is-out');
+                setTimeout(() => { n = (n + 1) % words.length; rot.textContent = words[n]; rot.classList.remove('is-out'); }, 380);
+            }, 2800);
+        }
+    }
+
+    // Value tiles: tap to bring a photo to life on touch screens (hover and keyboard focus work in CSS).
+    root.querySelectorAll('[data-tile]').forEach((el) => {
+        el.addEventListener('click', () => el.classList.toggle('is-on'));
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.classList.toggle('is-on'); } });
+    });
 
     // Scroll reveals.
     const items = root.querySelectorAll('[data-reveal]');

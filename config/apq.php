@@ -5,6 +5,12 @@ return [
 
     'display_timezone' => env('APQ_DISPLAY_TIMEZONE', 'Australia/Sydney'),
 
+    // Public contact details shown on the website (the phone can be overridden in Admin → SMS → business phone).
+    'contact' => [
+        'phone' => env('APQ_CONTACT_PHONE', '0466 993 688'),
+        'email' => env('APQ_CONTACT_EMAIL', 'apqcleaningservice@gmail.com'),
+    ],
+
     // Defaults for the `settings` table (see docs/02-DATABASE-SCHEMA.md §2.16).
     'defaults' => [
         'business.name' => 'APQ Cleaning Service',

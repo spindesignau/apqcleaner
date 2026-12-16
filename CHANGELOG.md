@@ -2,6 +2,16 @@
 
 Changes are listed newest first. This page is visible to administrators only.
 
+## [0.9.0] – 16 December 2026
+
+### Public home page
+- **New look at the top:** an interactive banner with a full-width photo, a glow that follows your cursor, a rotating list of our services and Call / Email buttons.
+- **About Us is now its own section** below the banner.
+- **Contact details everywhere:** 0466 993 688 and apqcleaningservice@gmail.com now appear in the menu bar, banner, Contact section, footer and on the sign-in page.
+- **More engaging sections:** the eight values (Sophistication to Small details) each have a photo that comes alive when touched, and photos now run the full width of the page behind their own text.
+- **Headings:** key words sit in a tilted box with a moving dashed border.
+- **Services are smaller and tidier**, laid out six across.
+
 ## [0.8.2] – 7 December 2026
 
 ### Fixes

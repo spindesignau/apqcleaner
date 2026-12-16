@@ -25,6 +25,14 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-07 — Fixed staging promote CI failure (55 tests failed on sqlite): commit 59c29c7 had deleted `storage/framework/{cache/data,sessions,views}/.gitignore`, so those folders don't exist on a fresh checkout and Blade couldn't compile views. Restored the three files. Not run locally (this machine has no PHP sqlite driver).
 
+- 2026-12-16 — Public page v4 ([landing.blade.php](resources/views/landing.blade.php), [partials/landing-service-tile.blade.php](resources/views/partials/landing-service-tile.blade.php), [components/landing-bg.blade.php](resources/views/components/landing-bg.blade.php)): new interactive hero (headline "Sophistication in every detail", full-width photo, pointer spotlight and drifting layers, rotating service name, Call / Email buttons); **About Us is its own section** with an edge-to-edge photo; heading highlight is now a tilted box with a marching dashed gold border (`.tagbox` / `.tagbox-dark`, replaces the gold wipe); the eight values are photo tiles that come alive on hover/focus/tap; Team and Commitment sit on full-width photos, Approach and Philosophy end with edge-to-edge photo strips; Services are compact tiles (Residential + Commercial side by side, 3 each; Specialised six across, with the quality note filling the last row). Phone **0466 993 688** and email **apqcleaningservice@gmail.com** are in the header, hero, Contact, footer and sign-in page (`config/apq.contact.*`, env `APQ_CONTACT_PHONE/EMAIL`; Admin → SMS business phone overrides the phone). Approach heading is now "Our Approach" (the tagline moved to the hero). Spanish text updated (draft). Not viewed in a browser (no local site); tests and build pass. Outgoing mail "from" address was not changed.
+
+- 2026-12-16 — Yellow boxes on the public page are now dark blue with white/gold text and much larger text and icons: the "Our Commitment to Quality" note, the Contact sign-in card, the stats icon chips and the Contact email/phone icons. Envato photo links for the four missing service photos were sent to the owner to download.
+
+- 2026-12-16 — Public page footer: "Site by" + Spin logo (`public/images/spin-logo.png`, max 20px high) linking to https://spindesign.com.au in a new tab. The link address was inferred from the team's email domain: confirm it.
+
+- 2026-12-16 — Photos added for Airbnb (towels), End of Lease (sweeping among moving boxes), Post-Construction (two women cleaning a renovated room) and Outdoor (pressure-washing pavers) in `public/images/services/` (cropped 720×960 from the owner's Envato Elements downloads; licence is the owner's). Every service tile now has a photo.
+
 ## In progress
 - Nothing recorded yet.
 
@@ -33,7 +41,7 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 ## Next up
 
-- Get photos for Airbnb, End of Lease, Post-Construction and Outdoor cleaning, and review the Spanish service names.
+- Review the Spanish service names.
 - Check ARCHITECTURE.md: NexusOps wrote it from the files it found, so it may be incomplete.
 - Needs a person/server for full NexusOps compatibility:
   - Confirm the live cron jobs and queue worker (`php artisan schedule:run` every minute, QUEUE_CONNECTION=database): Admin → Settings → System status should show Scheduled tasks, Background jobs and Latest release green.

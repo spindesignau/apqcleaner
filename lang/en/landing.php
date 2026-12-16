@@ -17,6 +17,13 @@ return [
         'contact' => 'Contact Us',
     ],
 
+    'hero' => [
+        'title' => 'Sophistication in every detail',
+        'call' => 'Call :phone',
+        'email' => 'Email us',
+        'scroll' => 'Scroll to explore',
+    ],
+
     'stats' => [
         'since' => 'Established',
         'steps' => 'Steps behind our team',
@@ -47,7 +54,7 @@ return [
     ],
 
     'approach' => [
-        'title' => 'Sophistication in every detail',
+        'title' => 'Our Approach',
         'p1' => 'Our focus is on delivering premium cleaning services, combining sophistication, discretion, personalised attention and rigorous professional standards. We believe true quality lies as much in the results as in the experience of those who place their trust in us.',
         'p2' => 'Perfection doesn’t exist, but we strive for excellence on every visit.',
         'caption' => 'Caring for materials and personal belongings is part of our philosophy.',
@@ -119,5 +126,6 @@ return [
         'staff_text' => 'Already part of APQ? Sign in to see your jobs and schedule.',
     ],
 
+    'site_by' => 'Site by',
     'footer' => '© :year APQ Cleaning Service. Excellence in service. Integrity in every detail.',
 ];

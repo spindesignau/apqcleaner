@@ -15,10 +15,11 @@ class LandingPageTest extends TestCase
     {
         $response = $this->get('/')->assertOk()->assertSee(route('login'), false);
 
-        // Headings carry a gold highlight span, so compare the page text without tags.
+        // Headings carry a highlight box span, so compare the page text without tags.
         $text = preg_replace('/\s+/', ' ', strip_tags($response->getContent()));
         foreach ([
             'About Us',
+            'Our Approach',
             'Excellence begins with people',
             'Sophistication in every detail',
             'A house is so much more than a space',
@@ -75,12 +76,45 @@ class LandingPageTest extends TestCase
             ->assertSee('lang="es"', false);
     }
 
-    public function test_the_business_phone_shows_in_contact_only_when_set(): void
+    public function test_the_contact_number_and_email_show_across_the_page(): void
     {
-        $this->get('/')->assertDontSee('tel:', false);
+        $html = $this->get('/')->assertOk()->getContent();
 
+        $this->assertStringContainsString('tel:0466993688', $html);
+        $this->assertStringContainsString('0466 993 688', $html);
+        $this->assertStringContainsString('mailto:apqcleaningservice@gmail.com', $html);
+        $this->assertStringContainsString('apqcleaningservice@gmail.com', $html);
+        $this->assertStringNotContainsString('hello@example.com', $html);
+    }
+
+    public function test_the_business_phone_setting_overrides_the_default_number(): void
+    {
         app(Settings::class)->set('business.phone', '0400 000 000');
-        $this->get('/')->assertSee('tel:0400000000', false);
+
+        $this->get('/')->assertSee('tel:0400000000', false)->assertDontSee('tel:0466993688', false);
+    }
+
+    public function test_the_sign_in_page_shows_the_contact_details(): void
+    {
+        $this->get(route('login'))->assertOk()->assertSee('0466 993 688')->assertSee('apqcleaningservice@gmail.com');
+    }
+
+    public function test_about_us_is_its_own_section_and_not_the_banner_heading(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        preg_match('#<h1[^>]*>(.*?)</h1>#s', $html, $h1);
+        $this->assertStringNotContainsString('About Us', strip_tags($h1[1]));
+        $this->assertStringContainsString('Sophistication', preg_replace('/\s+/', ' ', strip_tags($h1[1])));
+        $this->assertMatchesRegularExpression('#<section id="about"[^>]*aria-labelledby="about-title"#', $html);
+    }
+
+    public function test_the_footer_credits_the_web_designer_with_a_link_in_a_new_tab(): void
+    {
+        $html = $this->get('/')->assertSee('Site by')->getContent();
+
+        $this->assertMatchesRegularExpression('#<a href="https://spindesign\.com\.au" target="_blank" rel="noopener"[^>]*>\s*<img src="[^"]*images/spin-logo\.png"#', $html);
+        $this->assertFileExists(public_path('images/spin-logo.png'));
     }
 
     public function test_signed_in_users_are_still_sent_to_their_own_page(): void

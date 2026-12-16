@@ -21,6 +21,11 @@
         <div class="card p-6 sm:p-7">
             {{ $slot }}
         </div>
+        <p class="mt-5 text-center text-sm text-navy-500">
+            <a href="tel:{{ preg_replace('/[^\d+]/', '', config('apq.contact.phone')) }}" class="font-medium hover:text-navy hover:underline">{{ config('apq.contact.phone') }}</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:{{ config('apq.contact.email') }}" class="font-medium hover:text-navy hover:underline">{{ config('apq.contact.email') }}</a>
+        </p>
     </main>
 </body>
 </html>

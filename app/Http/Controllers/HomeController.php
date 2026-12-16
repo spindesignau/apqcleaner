@@ -19,8 +19,8 @@ class HomeController extends Controller
 
         if (! $user) {
             return view('landing', [
-                'email' => config('mail.from.address'),
-                'phone' => $settings->get('business.phone'),
+                'email' => config('apq.contact.email'),
+                'phone' => $settings->get('business.phone') ?: config('apq.contact.phone'),
             ]);
         }
 
