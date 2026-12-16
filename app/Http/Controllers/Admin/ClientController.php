@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\ClientRequest;
 use App\Models\Client;
 use App\Models\ServiceType;
 use App\Services\Audit;
+use App\Services\ClientDeleter;
 use App\Services\Scheduling\AppointmentGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -86,5 +87,12 @@ class ClientController extends Controller
         Audit::log('client.updated', $client, before: array_diff_assoc($before, $after), after: array_diff_assoc($after, $before));
 
         return redirect()->route('admin.clients.show', $client)->with('status', __('clients.saved'));
+    }
+
+    public function destroy(Client $client, ClientDeleter $deleter): RedirectResponse
+    {
+        $deleter->delete($client);
+
+        return redirect()->route('admin.clients.index', ['status' => 'all'])->with('status', __('clients.deleted', ['name' => $client->display_name]));
     }
 }

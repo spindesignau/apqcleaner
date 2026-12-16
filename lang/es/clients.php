@@ -69,4 +69,7 @@ return [
     'per_visit' => 'por visita',
     'per_hour' => 'por hora',
     'no_price' => 'Sin precio',
+    'delete' => 'Eliminar cliente',
+    'delete_confirm' => '¿Eliminar a :name? Desaparecerá de la lista de clientes y se quitarán sus horarios regulares y visitas futuras. Las visitas pasadas y las facturas se conservan en los registros.',
+    'deleted' => 'Cliente :name eliminado.',
 ];

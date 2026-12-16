@@ -69,4 +69,7 @@ return [
     'per_visit' => 'per visit',
     'per_hour' => 'per hour',
     'no_price' => 'No price set',
+    'delete' => 'Delete client',
+    'delete_confirm' => 'Delete :name? They will disappear from the client list and their regular schedules and future visits will be removed. Past visits and invoices are kept for your records.',
+    'deleted' => 'Client :name deleted.',
 ];

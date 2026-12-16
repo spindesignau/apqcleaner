@@ -2,6 +2,12 @@
 
 Changes are listed newest first. This page is visible to administrators only.
 
+## [0.9.1] – 17 December 2026
+
+### Clients
+- **Clients can now be deleted.** Open a client and press *Delete client*. They disappear from the client list, their regular schedules are switched off and their future visits are removed. Past visits, invoices and pay records are kept so your accounts still add up.
+- **A new client list can replace the old one.** Importing no longer treats a deleted client's name as a duplicate, so a fresh spreadsheet loads in full.
+
 ## [0.9.0] – 16 December 2026
 
 ### Public home page

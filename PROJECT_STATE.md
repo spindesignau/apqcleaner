@@ -33,6 +33,8 @@ Existing laravel site brought into NexusOps on 2026-12-02 (from github.com/spind
 
 - 2026-12-16 — Photos added for Airbnb (towels), End of Lease (sweeping among moving boxes), Post-Construction (two women cleaning a renovated room) and Outdoor (pressure-washing pavers) in `public/images/services/` (cropped 720×960 from the owner's Envato Elements downloads; licence is the owner's). Every service tile now has a photo.
 
+- 2026-12-17 — Client delete: Admin → Client page has a *Delete client* button (confirm dialog, `DELETE admin/clients/{client}`, [ClientDeleter](app/Services/ClientDeleter.php)): soft delete, schedules switched off, future untouched visits removed, audit `client.deleted`; past visits/invoices/timesheets/SMS keep working (their `client()` relations use `withTrashed`). New `php artisan apq:clients:delete-all [--commit]` (dry run by default). The client importer no longer counts deleted clients as duplicates. Tests: `tests/Feature/ClientDeleteTest.php`. The owner's spreadsheet (`Database APQ Cleaner Service.csv`, 198 rows, 193 marked "Cancelled") dry-runs to 5 clients (default) or 190 + 8 same-name duplicates (cancelled kept as inactive). **Not run on the live site**: nothing was deleted or imported in any real database; the owner must run the delete and import on production (steps given in the reply).
+
 ## In progress
 - Nothing recorded yet.
 

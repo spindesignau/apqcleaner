@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  * Reads the "Datos" client sheet (CSV export) into a reviewable plan, then commits it.
  * Used by both `php artisan apq:import:clients` and Admin → Clients → Import.
  *
- * Duplicates: a row is skipped only when its client name matches another row or an existing client.
+ * Duplicates: a row is skipped only when its client name matches another row or an existing (not deleted) client.
  * Rows sharing a phone/email are imported with a warning (families and multi-site businesses share numbers).
  */
 class ClientImporter
@@ -50,7 +50,7 @@ class ClientImporter
         }
 
         $serviceTypes = ServiceType::pluck('id', 'name_en');
-        $existingNames = Client::withTrashed()->pluck('display_name')->map(fn ($n) => $this->key($n))->flip();
+        $existingNames = Client::pluck('display_name')->map(fn ($n) => $this->key($n))->flip();
         $seenNames = [];
         $seenContacts = [];
         $rows = [];

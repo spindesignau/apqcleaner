@@ -1,6 +1,10 @@
 <x-layouts.admin :title="$client->display_name">
     <x-slot:actions>
         <a href="{{ route('admin.clients.edit', $client) }}" class="btn-secondary btn-sm">{{ __('clients.edit') }}</a>
+        <form method="POST" action="{{ route('admin.clients.destroy', $client) }}" data-confirm="{{ __('clients.delete_confirm', ['name' => $client->display_name]) }}" data-confirm-ok="{{ __('clients.delete') }}" data-confirm-danger>
+            @csrf @method('DELETE')
+            <button type="submit" class="btn-danger btn-sm">{{ __('clients.delete') }}</button>
+        </form>
     </x-slot:actions>
     <a href="{{ route('admin.clients.index') }}" class="text-sm font-semibold text-navy-500 hover:text-navy">← {{ __('clients.title') }}</a>
 

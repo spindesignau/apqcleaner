@@ -83,7 +83,7 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::get('/clients/import/preview', [ClientImportController::class, 'preview'])->name('clients.import.preview');
             Route::post('/clients/import/confirm', [ClientImportController::class, 'confirm'])->name('clients.import.confirm');
             Route::post('/clients/import/cancel', [ClientImportController::class, 'cancel'])->name('clients.import.cancel');
-            Route::resource('clients', ClientController::class)->except('destroy');
+            Route::resource('clients', ClientController::class);
             Route::get('/clients/{client}/schedules/create', [RecurringScheduleController::class, 'create'])->name('schedules.create');
             Route::post('/clients/{client}/schedules', [RecurringScheduleController::class, 'store'])->name('schedules.store');
             Route::get('/schedules/{schedule}/edit', [RecurringScheduleController::class, 'edit'])->name('schedules.edit');
